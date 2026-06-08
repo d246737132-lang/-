@@ -1,0 +1,44 @@
+<view class="container">
+  <!-- 月份选择 -->
+  <view class="month-picker">
+    <picker mode="date" fields="month" value="{{month}}" bindchange="onMonthChange">
+      <view class="month-value">{{month}}</view>
+    </picker>
+  </view>
+
+  <!-- 月度统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-row">
+      <view class="stats-item">
+        <view class="stats-label">收入</view>
+        <view class="stats-value income">+{{monthlyIncome}}</view>
+      </view>
+      <view class="stats-item">
+        <view class="stats-label">支出</view>
+        <view class="stats-value expense">-{{monthlyExpense}}</view>
+      </view>
+    </view>
+    <view class="balance-row">
+      <text class="balance-label">本月结余</text>
+      <text class="balance-value {{monthlyBalance >= 0 ? 'income' : 'expense'}}">{{monthlyBalance >= 0 ? '+' : ''}}{{monthlyBalance}}</text>
+    </view>
+  </view>
+
+  <!-- 支出分类统计 -->
+  <view class="category-stats">
+    <view class="section-title">支出分类</view>
+    <view wx:for="{{categoryStats}}" wx:key="category" class="category-item">
+      <view class="category-info">
+        <view class="category-name">{{item.category}}</view>
+        <view class="category-amount">¥{{item.amount}}</view>
+      </view>
+      <view class="category-bar-wrap">
+        <view class="category-bar" style="width: {{item.percentage}}%"></view>
+      </view>
+      <view class="category-percent">{{item.percentage}}%</view>
+    </view>
+    <view wx:if="{{categoryStats.length === 0}}" class="empty-tip">
+      本月暂无支出记录
+    </view>
+  </view>
+</view>
