@@ -1,0 +1,53 @@
+<view class="container">
+  <!-- 类型选择 -->
+  <view class="type-section">
+    <view class="type-btn {{type === 'expense' ? 'active expense' : ''}}" data-type="expense" bindtap="onTypeChange">
+      支出
+    </view>
+    <view class="type-btn {{type === 'income' ? 'active income' : ''}}" data-type="income" bindtap="onTypeChange">
+      收入
+    </view>
+  </view>
+
+  <!-- 金额输入 -->
+  <view class="amount-section">
+    <text class="amount-label">金额</text>
+    <view class="amount-input-wrap">
+      <text class="amount-symbol">¥</text>
+      <input class="amount-input" type="digit" value="{{amount}}" placeholder="0.00" bindinput="onAmountInput" />
+    </view>
+  </view>
+
+  <!-- 分类选择 -->
+  <view class="category-section">
+    <view class="section-title">分类</view>
+    <view class="category-list">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="*this" 
+        class="category-item {{category === item ? 'selected' : ''}}"
+        data-category="{{item}}"
+        bindtap="onCategorySelect"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-section">
+    <view class="section-title">日期</view>
+    <picker mode="date" value="{{date}}" bindchange="onDateChange">
+      <view class="date-value">{{date}}</view>
+    </picker>
+  </view>
+
+  <!-- 备注 -->
+  <view class="note-section">
+    <view class="section-title">备注</view>
+    <input class="note-input" value="{{note}}" placeholder="添加备注" bindinput="onNoteInput" />
+  </view>
+
+  <!-- 提交按钮 -->
+  <button class="submit-btn" bindtap="onSubmit">保存</button>
+</view>

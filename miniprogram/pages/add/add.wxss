@@ -1,0 +1,125 @@
+.container {
+  padding: 20rpx;
+}
+
+.type-section {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.type-btn {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  background: #fff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #666;
+  border: 2rpx solid #eee;
+}
+
+.type-btn.active.expense {
+  background: #fff2f0;
+  border-color: #fa5151;
+  color: #fa5151;
+}
+
+.type-btn.active.income {
+  background: #f6ffed;
+  border-color: #07c160;
+  color: #07c160;
+}
+
+.amount-section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.amount-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.amount-input-wrap {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.amount-symbol {
+  font-size: 48rpx;
+  color: #333;
+  margin-right: 10rpx;
+}
+
+.amount-input {
+  flex: 1;
+  font-size: 48rpx;
+  color: #333;
+}
+
+.category-section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.category-item {
+  padding: 16rpx 32rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  color: #333;
+}
+
+.category-item.selected {
+  background: #1677ff;
+  color: #fff;
+}
+
+.date-section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.date-value {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.note-section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+}
+
+.note-input {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.submit-btn {
+  background: #1677ff;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+}
